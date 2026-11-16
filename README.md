@@ -1,53 +1,70 @@
-# Steps to Run This Project
+# Course Scheduler – V2
+
+This is Version 2
+
+## Steps to Run This Project
 
 ### 1. Download or Clone the Project
 
-- Download the ZIP file or clone the repository from GitHub.
-- Open WebStorm (or your preferred IDE) and open the project.
+Download the project from GitHub as a ZIP file, or clone the repository using Git.
 
-### 2. Start the Database Server
+Once downloaded, open the project in WebStorm or your preferred IDE.
 
-- Open a terminal in your IDE.
-- Navigate to the project directory:
+### 2. Navigate to the Project Directory
 
-```bash
-cd course-schedular
-```
-
-- Start the database server by running:
-
-```bash
-npx json-server --watch db/db.json --port 3333
-```
-
-### 3. Set Up the Web Application
-
-- Open a **new terminal** in your IDE.
-- Navigate to the project directory:
+Open a terminal in your IDE and make sure you are in the correct project directory.
 
 ```bash
 cd course-schedular
 ```
 
+### 3. Install Project Dependencies
 
+Before running the project, you need to install all the required dependencies.
 
-### 5. Install Dependencies
-
-Install the required project packages by running:
+Run the following command:
 
 ```bash
 npm install
 ```
 
-### 6. Run the Web Application
+Once the installation is complete, you should see a `node_modules` folder in your project directory. This indicates that the project dependencies have been installed.
 
-Start the development server by running:
+### 4. Start the Backend Server
+
+First, we need to start the backend server.
+
+Open a **new terminal** in your IDE and make sure you are in the project directory.
+
+Run the following command:
+
+```bash
+npm run server
+```
+
+Keep this terminal open while the backend server is running.
+
+### 5. Start the Frontend Server
+
+Next, we need to start the frontend application.
+
+Open **another new terminal** in your IDE and make sure you are still in the correct project directory.
+
+```bash
+cd course-schedular
+```
+
+Now run the following command:
 
 ```bash
 npm run dev
 ```
 
-Once the server starts, copy the local URL displayed in your terminal and open it in your browser to access the application.
+### 6. Open the Application
+
+You have now successfully started the project!
+
+Once the development server starts, copy the local URL displayed in your terminal and open it in your browser to access the application.
 
 ---
 
