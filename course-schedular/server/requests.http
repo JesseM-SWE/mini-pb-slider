@@ -1,0 +1,104 @@
+@baseUrl = http://localhost:3000/api
+@courseId = 25
+
+
+### Get all courses (200)
+GET {{baseUrl}}/courses
+
+### Get by ID a courses (200)
+GET {{baseUrl}}/courses/2
+
+### Get by ID(Nonexistent) course 99999 (404)
+GET {{baseUrl}}/courses/9999
+
+### Post:  Create a new course (201)
+POST{{baseUrl}}/courses
+Content-Type: application/json
+
+{
+  "number": "CSC999",
+  "title": "API Test",
+  "credits": 3,
+  "description":"a fake class testing API POST",
+  "prerequisites": [1,2]
+}
+
+### Put Updating a existing course (200)
+PUT {{baseUrl}}/courses/{{courseId}}
+Content-Type: application/json
+
+{
+  "number": "CSC999",
+  "title": "API Test",
+  "credits": 3,
+  "description":"Test AP PUT",
+  "prerequisites": [1,3]
+}
+
+
+### Post Invalid course (400)
+POST {{baseUrl}}/courses
+Content-Type: application/json
+
+{
+  "number": "CSC121",
+  "title": "test",
+  "credits": -1,
+  "description":"Test",
+  "prerequisites": []
+}
+
+
+### Put Invalid course data(400)
+PUT {{baseUrl}}/courses/{{courseId}}
+Content-Type: application/json
+
+{
+  "number": "",
+  "title": "",
+  "credits": -1,
+  "description":"",
+  "prerequisites": []
+}
+### Put Nonexistent course(404)
+PUT {{baseUrl}}/courses/9999
+Content-Type: application/json
+
+{
+  "number": "CSC9999",
+  "title": "Fake Course",
+  "credits": 3,
+  "description":"Testing PUt with a fake class",
+  "prerequisites": []
+}
+
+
+### Delete a course(200)
+
+DELETE {{baseUrl}}/courses/{{courseId}}
+
+### Delete NON- Existing course(404)
+
+DELETE{{baseUrl}}/courses/9999
+
+### Get all copleted courses (200)
+GET {{baseUrl}}/completions
+
+### Put save copleted courses (200)
+PUT {{baseUrl}}/completions
+Content-Type: application/json
+
+[1,2,3]
+
+###  Put: misssing prereq(400) test
+PUT {{baseUrl}}/completions
+Content-Type: application/json
+
+[2]
+
+### PUT: Invalid course id (400) test
+PUT {{baseUrl}}/completions
+Content-Type: application/json
+
+[1,2,99999]
+

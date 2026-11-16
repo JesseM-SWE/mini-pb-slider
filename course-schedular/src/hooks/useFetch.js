@@ -1,11 +1,12 @@
 import {useState,useEffect} from "react";
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
-function UseFetch() {
-    const [loading, setLoading] = useState(true);
+function UseFetch(url = BASE_URL + "/api/courses") {
+
     const [data, setData] = useState([]);
+    const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    const url = import.meta.env.VITE_API_BASE_URL + "courses" 
     useEffect(() => {
             setLoading(true);
             setError(null);
@@ -20,14 +21,12 @@ function UseFetch() {
                 .then(data=>{
                     setData(data);
                     setLoading(false);
+                    setError(null);
                 })
                 .catch(err=>{
                     setError(err.message);
-                })
-                .finally(()=>{
                     setLoading(false);
                 })
-
     }, [url]);
     return { data, loading, error };
 }

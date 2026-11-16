@@ -1,58 +1,61 @@
-
-import React from 'react'
-import { useState } from "react";
-import UseFetch from "../hooks/useFetch.js";
+import { useState,useEffect } from "react";
+import useFetch from "../hooks/useFetch.js";
 import CourseCard from "./CourseCard.jsx";
 import ProgressSummary from "./ProgressSummary.jsx";
 
-function CourseList(props) {
+function CourseList() {
+    const BASE_URL = import.meta.env.VITE_API_BASE_URL
 
-    const { data: courses, loading, error } = UseFetch();
-    const [completed, setCompleted] = useState(()=>{
-        const saved = localStorage.getItem("completedCourses");
-       return saved ? JSON.parse(saved) : [];
-    });
+    const { data, loading, error } = useFetch(`${BASE_URL}/api/courses`);
+    const courses = Array.isArray(data) ? data : [];
 
-    const [filter, setFilter] = React.useState("all");
-    const [msg, setMsg] = React.useState("");
+    const { data: savedCompletions } = useFetch(`${BASE_URL}/api/completions`)
+    const [completed, setCompleted] = useState([])
+
+    // NOTE: when the fetch finishes, copy the server's list into editable state
+    useEffect(() => {
+        if (Array.isArray(savedCompletions)) setCompleted(savedCompletions)
+    }, [savedCompletions])
+
+
+    const [filter, setFilter] = useState("all");
+    const [msg, setMsg] = useState("");
 
 
     const isAvailable = (course, completed) => {
-        return course.prerequisites.every(prereqId => completed.includes(String(prereqId)))
-    }
-    const completedCount = courses.filter(course => completed.includes(String(course.id))).length;
-    const availableCount = courses.filter(course => !completed.includes(String(course.id)) && isAvailable(course,completed)).length;
-    const lockedCount = courses.filter(course => !completed.includes(String(course.id)) && !isAvailable(course,completed)).length;
+        return (course.prerequisites ?? []).every(
+            (id) => completed.includes(Number(id))
+        );
+    };
+
+    const completedCount = courses.filter(course => completed.includes(Number(course.id))).length;
+    const availableCount = courses.filter(course => !completed.includes(Number(course.id)) && isAvailable(course,completed)).length;
+    const lockedCount = courses.filter(course => !completed.includes(Number(course.id)) && !isAvailable(course,completed)).length;
 
     const filterCourses = courses.filter(course => {
 
         if(filter === "completed"){
-            return completed.includes(String(course.id));
+            return completed.includes(Number(course.id));
         }
 
         if(filter === "remaining"){
-            return !completed.includes(String(course.id));
+            return !completed.includes(Number(course.id));
         }
        return true;
     })
 
-
-    console.log(completedCount,availableCount,lockedCount);
-
-
-
    function handleComplete(course) {
        setMsg("");
         setCompleted((prev)=>{
-            if(prev.includes(course.id)){
-                let newCompleted = prev.filter((id)=>id!== course.id);
+            const courseID = Number(course.id);
+            if(prev.includes(courseID)){
+                let newCompleted = prev.filter((id)=>id!== courseID);
 
                 let change = true;
                 while(change){
 
                     const val = newCompleted.filter((id)=>{
-                        const course = courses.find((c)=>String(c.id) === String(id));
-
+                        const course = courses.find((c)=>Number(c.id) === Number(id));
                         return course && isAvailable(course,newCompleted);
                     })
                     change = val.length !== newCompleted.length;
@@ -66,9 +69,27 @@ function CourseList(props) {
             return [...prev,course.id];
         })
    }
-   function handleSave(){
-       localStorage.setItem("completedCourses",JSON.stringify(completed));
-       setMsg("Progress Saved");
+
+   async function handleSave() {
+       setMsg("");
+       try {
+           const response = await fetch(`${BASE_URL}/api/completions`, {
+               method: "PUT",
+               headers: {
+                   "Content-Type": "application/json"
+               },
+               body: JSON.stringify(completed.map(Number))
+           })
+           const data = await response.json();
+           if(!response.ok){
+               throw new Error( data.error || data.message || "save failed")
+           }
+           setMsg("progress saved")
+
+       } catch (err) {
+           setMsg(err.message)
+       }
+
    }
 
     return (
@@ -101,7 +122,7 @@ function CourseList(props) {
                         <CourseCard
                             course={course}
                             courses={courses}
-                            isCompleted = {completed.includes(course.id)}
+                            isCompleted = {completed.includes(Number(course.id))}
                             isAvailable = {isAvailable(course,completed)}
                             handleComplete = {handleComplete}
                         />

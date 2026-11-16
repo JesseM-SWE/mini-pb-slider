@@ -31,7 +31,7 @@ function AboutPage() {
 
                             <div className="row">
                                 <div className="col-sm-4 fw-semibold">Version</div>
-                                <div className="col-sm-8">1.0.0</div>
+                                <div className="col-sm-8">2.0.0</div>
                             </div>
                         </div>
                     </section>

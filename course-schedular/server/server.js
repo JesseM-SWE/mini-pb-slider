@@ -4,7 +4,7 @@ import cors from 'cors'
 
 import database from './util/database.js'
 import courses from './routes/courses.js'
-import completions from './routes/completion.js'
+import completions from './routes/completions.js'
 
 
 dotenv.config();
@@ -15,15 +15,15 @@ const port = process.env.PORT || 3000
 
 
 
-//we add our middle ware and cours restriction
+//we add our middleware and cours restriction
 app.use(cors({
-    origin: `http://localhost:${port}` || 'http://localhost:3000' ,
+    origin:process.env.CLIENT_ORIGIN
 }))
-//this converst to json
+//this converts to json
 app.use(express.json())
 
 app.use('/api/courses',courses)
-app.use('/api/completion',completions)
+app.use('/api/completions',completions)
 
 
 

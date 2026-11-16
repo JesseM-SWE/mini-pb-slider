@@ -1,15 +1,16 @@
 import express from 'express'
 import db from '../util/database.js'
+import { getCoursesWithPrereqs } from '../util/courseData.js';
 import  validateCourses  from '../util/validateCourse.js'
+
+
 const router = express.Router()
 
-
-
+// Get all courses
 router.get('/', async (req, res) => {
-// this will get all the books
     try{
-        const [rows]  = await db.query('SELECT * FROM courses')
-        res.status(200).json(rows)
+        const courses = await getCoursesWithPrereqs(db)
+        res.status(200).json(courses)
     }catch (err) {
         res.status(500).json({ error: err.message })
 
@@ -18,55 +19,74 @@ router.get('/', async (req, res) => {
 router.get('/:id', async (req, res) => {
 
     try{
-        const [row] = db.query('SELECT * FROM courses where id = ?',[req.params.id])
-        if(row.length === 0){
-            res.status(404).json({message:"error course not found"})
+        const courses = await getCoursesWithPrereqs(db,req.params.id)
+        if(!courses) {
+            return res.status(404).json({
+                message:"course not found"
+            });
         }
-        res.json(row).status(200)
-
-
+         res.status(200).json(courses);
     }catch (err) {
-        res.status(500).json({ error: err.message })
-
+        res.status(500).json({
+            error: err.message
+        });
     }
-})
-
+});
+//POST: Create a new course
 router.post('/', async (req, res) => {
 
     const error = validateCourses(req.body)
     if (error){
-        return res.status(500).json({message:"course was not vaild"})
+        return res.status(400).json({error})
 
     }
-    const { title, number , credits,description   } = req.body
+    const { title, number , credits,description='',prerequisites = []} = req.body
 
     try{
-        const [res] = await db.query('INSERT INTO courses (title, number , credits,description) VALUES (?,?,?,?)',
+        const [result] = await db.query('INSERT INTO courses (title, number , credits,description) VALUES (?,?,?,?)',
             [title,number, parseInt(credits), description])
-        const [row] =  await db.query('SELECT * FROM courses WHERE id=?',[res.insertId])
-        res.json(row).status(200)
+        // add prereqs
+        for(const id of prerequisites){
+            await db.query(
+                'INSERT INTO prerequisites (course_id, prereq_id) VALUES (?, ?)',
+                [result.insertId, id]
+            );
+        }
+
+       const newCourse = await getCoursesWithPrereqs(db,result.insertId)
+        return res.status(201).json(newCourse)
 
     }catch (err) {
         res.status(500).json({ error: err.message })
 
     }
 })
+// PUT: Update an existing course
 router.put('/:id', async (req, res) => {
 
     const error = validateCourses(req.body)
     if(error){
-        return res.status(404).json({message:"invaild body rees"})
+        return res.status(400).json({error})
     }
-    const { title, number , credits,description   } = req.body
+    const { title, number , credits,description = '', prerequisites = [] } = req.body;
+    const id = req.params.id;
     try{
-        const [af] = await db.query('UPDATE  courses SET title = ?, number = ? , credits = ?,description = ? WHERE id = ?',[title,number,parseInt(credits),description,req.params.id])
+        const [af] = await db.query('UPDATE  courses SET title = ?, number = ? , credits = ?,description = ? WHERE id = ?',[title,number,parseInt(credits),description,id])
         if(af.affectedRows === 0){
-            return res.status(404).json({error:"there was no update"})
-
+            return res.status(404).json({error:"Course not found"})
         }
-        const [row] = await db.query('SELECT * FROM courses WHERE id=?'[req.params.id])
 
-        res.status(204).json(row)
+        // remove old preq
+        await db.query('DELETE FROM prerequisites WHERE course_id=?',[id])
+
+        // add new preq
+        for(const prereqId of prerequisites){
+            await db.query(
+                'INSERT INTO prerequisites (course_id, prereq_id) VALUES (?, ?)',
+                [id, prereqId]
+            );        }
+      const updatedCourse = await getCoursesWithPrereqs(db,id)
+        return res.status(200).json(updatedCourse)
 
 
     }catch (err) {
@@ -74,12 +94,13 @@ router.put('/:id', async (req, res) => {
 
     }
 })
+// DELETE: Delete a course
 router.delete('/:id',  async (req, res) => {
 
     const id = req.params.id
 
     try{
-        const [row] = await db.query('SELECT * FROM courses WHERE id=?',[req.params.id])
+        const [row] = await db.query('SELECT * FROM courses WHERE id=?',[id])
         if(row.length === 0) return res.status(404).json({message:"courses not found"})
         await db.query('DELETE FROM courses WHERE id=?',[id])
         res.json(row[0])
