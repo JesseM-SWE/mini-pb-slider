@@ -2,6 +2,7 @@ import express from 'express'
 import db from '../util/database.js'
 import { getCoursesWithPrereqs } from '../util/courseData.js';
 import  validateCourses  from '../util/validateCourse.js'
+import authenticateToken from '../util/authenticateToken.js'
 
 
 const router = express.Router()
@@ -33,7 +34,7 @@ router.get('/:id', async (req, res) => {
     }
 });
 //POST: Create a new course
-router.post('/', async (req, res) => {
+router.post('/',authenticateToken, async (req, res) => {
 
     const error = validateCourses(req.body)
     if (error){
@@ -62,7 +63,7 @@ router.post('/', async (req, res) => {
     }
 })
 // PUT: Update an existing course
-router.put('/:id', async (req, res) => {
+router.put('/:id', authenticateToken ,async (req, res) => {
 
     const error = validateCourses(req.body)
     if(error){
@@ -95,7 +96,7 @@ router.put('/:id', async (req, res) => {
     }
 })
 // DELETE: Delete a course
-router.delete('/:id',  async (req, res) => {
+router.delete('/:id',  authenticateToken, async (req, res) => {
 
     const id = req.params.id
 
