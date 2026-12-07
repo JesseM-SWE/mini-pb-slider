@@ -1,11 +1,17 @@
-require('dotenv').config();
+import dotenv from 'dotenv';
+dotenv.config();
 
-const jwt = require('jsonwebtoken');
-const express = require('express');
-const bcrypt = require('bcrypt');
-const pool = require('./util/database');
+import jwt from 'jsonwebtoken';
+import cors from 'cors';
+import express from 'express';
+import bcrypt from 'bcrypt';
+import pool from './util/database.js';
 
 const app = express();
+app.use(cors({
+    origin: process.env.CLIENT_ORIGIN,
+}));
+
 app.use(express.json());
 
 app.post('/register', async (req, res) => {
@@ -51,8 +57,8 @@ app.post('/login', async (req, res) => {
     }
 })
 
-const PORT = process.env.PORT || 3001;
+const PORT_AUTH = process.env.PORT_AUTH || 3001;
 
-app.listen(PORT, () =>{
-    console.log(`Auth server is running on port ${PORT}`)
+app.listen(PORT_AUTH, () =>{
+    console.log(`Auth server is running on port ${PORT_AUTH}`)
 })

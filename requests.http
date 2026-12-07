@@ -1,0 +1,66 @@
+# jwt-demo.http
+# Click the green arrow next to a request to run it.
+# If you changed PORT in .env, change it here too.
+@host = http://localhost:3001
+@sever_host = http://localhost:3002
+@id=2
+
+
+# After you run request 2, paste the accessToken here (no quotes)
+@token =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NywibmFtZSI6ImlkazEyMzEyMyIsImlhdCI6MTc5NjYzMTI4MCwiZXhwIjoxNzk2NjM0ODgwfQ.PrDmhnH684ZRtE4olFh9f-bwev2yuAODI_uWaTbLzYs
+
+### test case 1
+
+POST {{host}}/register
+Content-Type: application/json
+
+
+{
+  "userName": "idk123123", "password": "password123"
+}
+### test case 2
+POST {{host}}/login
+Content-Type: application/json
+
+
+{
+  "userName": "idk123123", "password": "password123"
+}
+### test case 3
+GET {{sever_host}}/api/completions
+### test case 4
+GET {{sever_host}}/api/completions
+Authorization: Bearer {{token}}
+### test case 5
+PUT {{sever_host}}/api/completions
+### Test Case 6
+PUT {{sever_host}}/api/completions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+[1, 2]
+
+### test case 7
+POST {{sever_host}}/api/courses
+### test case 8
+POST {{sever_host}}/api/courses
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+
+{
+
+    "title": "122",
+    "number": 1,
+    "credits": 4,
+    "description": "who asked",
+    "prerequisites": []
+
+}
+
+### test case 9
+DELETE {{sever_host}}/api/courses/{{id}}
+
+### test case 10
+DELETE {{sever_host}}/api/courses/{{id}}
+Authorization: Bearer {{token}}

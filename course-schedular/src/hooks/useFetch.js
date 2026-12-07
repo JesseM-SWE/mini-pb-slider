@@ -10,9 +10,14 @@ function UseFetch(url = BASE_URL + "/api/courses") {
     useEffect(() => {
             setLoading(true);
             setError(null);
+            const token = localStorage.getItem('accessToken')
+            const headers = {'Content-Type': 'application/json'}
+            if ( token ) headers['Authorization'] = `Bearer ${token}`
 
-            fetch(url)
-                .then(res=>{
+
+
+        fetch(url,{headers})
+                .then((res)=>{
                     if(!res.ok){
                         throw new Error('Error fetching data');
                     }

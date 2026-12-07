@@ -1,6 +1,9 @@
-require('dotenv').config()
-const bcrypt = require('bcrypt')
-const pool   = require('./database')
+import dotenv from 'dotenv';
+dotenv.config();
+
+import bcrypt from 'bcrypt';
+import pool from './database.js';
+
 
 async function seed() {
     const hash = async pw => bcrypt.hash(pw, 10)
@@ -16,4 +19,4 @@ async function seed() {
     console.log("Users seeded.")
     process.exit(0)
 }
-seed()
+seed();
