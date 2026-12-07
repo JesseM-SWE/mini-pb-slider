@@ -1,58 +1,83 @@
-# Steps to Run This Project
+# Course Scheduler – V3
+
+This is Version 3 of the Course Scheduler project.
+
+## Prerequisites
+
+Before running this project, make sure you have Node.js and npm installed on your computer.
+
+## Steps to Run This Project
 
 ### 1. Download or Clone the Project
 
-- Download the ZIP file or clone the repository from GitHub.
-- Open WebStorm (or your preferred IDE) and open the project.
+Navigate to the GitHub repository and select the **MileStone-3** branch from the branch dropdown menu.
 
-### 2. Start the Database Server
+Download the project as a ZIP file and extract it, or clone the repository using Git and switch to the `MileStone-3` branch.
 
-- Open a terminal in your IDE.
-- Navigate to the project directory:
+Make sure you are using the `MileStone-3` branch, as it contains Version 3 of the project.
 
-```bash
-cd course-schedular
-```
+Once downloaded, open the project in WebStorm or your preferred IDE.
 
-- Start the database server by running:
+### 2. Navigate to the Project Directory
 
-```bash
-npx json-server --watch db/db.json --port 3333
-```
+Open a terminal in your IDE and make sure you are in the correct project directory.
 
-### 3. Set Up the Web Application
+If necessary, run the following command:
 
-- Open a **new terminal** in your IDE.
-- Navigate to the project directory:
+`cd course-schedular`
 
-```bash
-cd course-schedular
-```
+### 3. Install Project Dependencies
 
+Before running the project, you need to install all the required dependencies.
 
+Run the following command:
 
-### 5. Install Dependencies
+`npm install`
 
-Install the required project packages by running:
+Once the installation is complete, a `node_modules` folder should appear in your project directory. This indicates that the project dependencies have been installed.
 
-```bash
-npm install
-```
+### 4. Start the Backend Server
 
-### 6. Run the Web Application
+Open a new terminal in your IDE and make sure you are in the project directory.
 
-Start the development server by running:
+Run the following command:
 
-```bash
-npm run dev
-```
+`npm run server`
 
-Once the server starts, copy the local URL displayed in your terminal and open it in your browser to access the application.
+Keep this terminal open while the backend server is running.
 
----
+### 5. Start the Authentication Server
+
+Open another terminal in your IDE and make sure you are in the project directory.
+
+Run the following command:
+
+`npm run auth`
+
+Keep this terminal open while the authentication server is running.
+
+### 6. Start the Frontend Server
+
+Open another terminal in your IDE and make sure you are in the project directory.
+
+Run the following command:
+
+`npm run dev`
+
+Keep this terminal open while the frontend server is running.
+
+### 7. Open the Application
+
+Once all three servers are running successfully, copy the local URL displayed in the frontend terminal and open it in your web browser.
+
+You should now be able to access and use Version 3 of the Course Scheduler application!
+
+**Important:** All three servers must remain running while you are using the application.
 
 ## Authors
 
-This project was created by **Josh and Jesse**.
+This project was developed by Josh and Jesse.
 
-We used a project template provided by our instructor, **Mr. Lash**.
+## Acknowledgments
+
+This project was built using a project template provided by our instructor, Mr. Lash.
