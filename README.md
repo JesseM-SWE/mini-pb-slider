@@ -2,29 +2,13 @@
 
 This is Version 3 of the Course Scheduler project.
 
-## Prerequisites
-
-Before running this project, make sure you have the following installed:
-
-- Node.js
-- npm (included with Node.js)
-- Git (optional, if cloning the repository)
-
 ## Steps to Run This Project
 
 ### 1. Download or Clone the Project
 
-Navigate to the GitHub repository and select the **MileStone-3** branch from the branch dropdown menu.
+Navigate to the GitHub repository and select the **MileStone-3** branch.
 
-Click the green **Code** button, select **Download ZIP**, and extract the downloaded file.
-
-Alternatively, you can clone the repository using Git:
-
-```bash
-git clone -b MileStone-3 <repository-url>
-```
-
-Replace `<repository-url>` with the GitHub repository URL.
+Download the project as a ZIP file and extract it, or clone the repository using Git and switch to the **MileStone-3** branch.
 
 Once downloaded, open the project in WebStorm or your preferred IDE.
 
@@ -36,21 +20,21 @@ Open a terminal in your IDE and make sure you are in the correct project directo
 cd course-schedular
 ```
 
-**Note:** If you downloaded the ZIP file, your folder name may be different. Make sure you are in the directory containing the `package.json` file.
-
 ### 3. Install Project Dependencies
 
-Run the following command to install all required project dependencies:
+Before running the project, install all the required dependencies.
+
+Run the following command:
 
 ```bash
 npm install
 ```
 
-Once the installation is complete, a `node_modules` folder should appear in your project directory.
+Once the installation is complete, you should see a `node_modules` folder in your project directory.
 
 ### 4. Start the Backend Server
 
-Open a new terminal in your IDE and make sure you are in the project directory.
+Open a **new terminal** in your IDE and make sure you are in the project directory.
 
 Run the following command:
 
@@ -62,7 +46,7 @@ Keep this terminal open while the backend server is running.
 
 ### 5. Start the Authentication Server
 
-Open a second terminal in your IDE and make sure you are in the project directory.
+Open **another new terminal** in your IDE and make sure you are in the project directory.
 
 Run the following command:
 
@@ -74,7 +58,7 @@ Keep this terminal open while the authentication server is running.
 
 ### 6. Start the Frontend Server
 
-Open a third terminal in your IDE and make sure you are in the project directory.
+Open **another new terminal** in your IDE and make sure you are in the project directory.
 
 Run the following command:
 
@@ -86,16 +70,14 @@ Keep this terminal open while the frontend server is running.
 
 ### 7. Open the Application
 
-Once all three servers are running successfully, copy the local URL displayed in the frontend terminal and open it in your web browser.
+Once all three servers are running, copy the local URL displayed in the frontend terminal and open it in your browser to access the application.
 
-You should now be able to access and use Version 3 of the Course Scheduler application!
+**Note:** Keep all three servers running while using the application.
 
-> **Important:** All three servers must remain running while you are using the application.
+---
 
 ## Authors
 
-This project was developed by Josh and Jesse.
+This project was created by **Josh and Jesse**.
 
-## Acknowledgments
-
-This project was built using a project template provided by our instructor, Mr. Lash.
+We used a project template provided by our instructor, **Mr. Lash**.
